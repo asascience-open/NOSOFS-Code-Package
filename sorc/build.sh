@@ -65,8 +65,6 @@ nos_ofs_read_restart_fvcom
 nos_ofs_reformat_ROMS_CTL
 nos_ofs_rename
 nos_ofs_residual_water_calculation
-nos_ofs_create_forcing_met
-nos_ofs_create_forcing_met_fvcom
 nos_ofs_create_forcing_nudg
 nos_ofs_create_forcing_obc
 nos_ofs_create_forcing_obc_fvcom
@@ -76,22 +74,43 @@ nos_ofs_create_forcing_obc_tides
 nos_ofs_create_forcing_river
 "
 
+fcodes=""
+
+failed='
+nos_ofs_create_forcing_met
+nos_ofs_create_forcing_met_fvcom
+'
+
+#ld: /mnt/nfs/fs1/save/environments/spack.v1.2.0/opt/spack/__spack_path_placeh/linux-x86_64_v3/g2-4.0.0-f4pcwrwc3xf44yychwf5ufwx3mbuqigg/lib64/libg2_4.a(g2jpc.F90.o): in function `jpcpack_':
+#/tmp/patrick_tripp_tetratech_com/spack-stage/spack-stage-g2-4.0.0-f4pcwrwc3xf44yychwf5ufwx3mbuqigg/spack-src/src/g2jpc.F90:72:(.text+0x7): undefined reference to `g2c_jpcpackf'
+#ld: /mnt/nfs/fs1/save/environments/spack.v1.2.0/opt/spack/__spack_path_placeh/linux-x86_64_v3/g2-4.0.0-f4pcwrwc3xf44yychwf5ufwx3mbuqigg/lib64/libg2_4.a(g2jpc.F90.o): in function `jpcunpack_':
+#/tmp/patrick_tripp_tetratech_com/spack-stage/spack-stage-g2-4.0.0-f4pcwrwc3xf44yychwf5ufwx3mbuqigg/spack-src/src/g2jpc.F90:133:(.text+0x17): undefined reference to `g2c_jpcunpackf'
+#ld: /mnt/nfs/fs1/save/environments/spack.v1.2.0/opt/spack/__spack_path_placeh/linux-x86_64_v3/g2-4.0.0-f4pcwrwc3xf44yychwf5ufwx3mbuqigg/lib64/libg2_4.a(g2png.F90.o): in function `pngpack_':
+#/tmp/patrick_tripp_tetratech_com/spack-stage/spack-stage-g2-4.0.0-f4pcwrwc3xf44yychwf5ufwx3mbuqigg/spack-src/src/g2png.F90:71:(.text+0x7): undefined reference to `g2c_pngpackf'
+#ld: /mnt/nfs/fs1/save/environments/spack.v1.2.0/opt/spack/__spack_path_placeh/linux-x86_64_v3/g2-4.0.0-f4pcwrwc3xf44yychwf5ufwx3mbuqigg/lib64/libg2_4.a(g2png.F90.o): in function `pngunpack_':
+#/tmp/patrick_tripp_tetratech_com/spack-stage/spack-stage-g2-4.0.0-f4pcwrwc3xf44yychwf5ufwx3mbuqigg/spack-src/src/g2png.F90:132:(.text+0x17): undefined reference to `g2c_pngunpackf'
+#ld: /mnt/nfs/fs1/save/environments/spack.v1.2.0/opt/spack/__spack_path_placeh/linux-x86_64_v3/g2-4.0.0-f4pcwrwc3xf44yychwf5ufwx3mbuqigg/lib64/libg2_4.a(g2aec.F90.o): in function `aecpack_':
+#/tmp/patrick_tripp_tetratech_com/spack-stage/spack-stage-g2-4.0.0-f4pcwrwc3xf44yychwf5ufwx3mbuqigg/spack-src/src/g2aec.F90:74:(.text+0x7): undefined reference to `g2c_aecpackf'
+#ld: /mnt/nfs/fs1/save/environments/spack.v1.2.0/opt/spack/__spack_path_placeh/linux-x86_64_v3/g2-4.0.0-f4pcwrwc3xf44yychwf5ufwx3mbuqigg/lib64/libg2_4.a(g2aec.F90.o): in function `aecunpack_':
+#/tmp/patrick_tripp_tetratech_com/spack-stage/spack-stage-g2-4.0.0-f4pcwrwc3xf44yychwf5ufwx3mbuqigg/spack-src/src/g2aec.F90:132:(.text+0x17): undefined reference to `g2c_aecunpackf'
+
+
 echo " FORTRAN codes found: "${fcodes}.f
 if [ $# -eq 0 ]; then
 
   # nos_ofs_utility has to be compiled first because libnosutil.a is used by other Fortran codes	
-  cd $SORCnos/nos_ofs_utility.fd
-  make clean
-  make
-  result=$?
-  if [ $result -ne 0 ]; then
-    echo "ERROR building nos_ofs_utility.fd"
-    exit $result
-  else
-    echo "SUCCESS: nos_ofs_utility.fd built"
-  fi
-  make install
-  make clean
+#  cd $SORCnos/nos_ofs_utility.fd
+#  make clean
+#  make
+#  result=$?
+#  if [ $result -ne 0 ]; then
+#    echo "ERROR building nos_ofs_utility.fd"
+#    exit $result
+#  else
+#    echo "SUCCESS: nos_ofs_utility.fd built"
+#  fi
+#  make install
+#  make clean
 
   for code in $fcodes ; do
     if [ $code != "nos_ofs_utility" ]; then	   
@@ -146,6 +165,6 @@ cd $SORCnos/ROMS.fd
 
 # 5. Compile ocean models of FVCOM-based OFS
 # leofs, lmhofs, loofs, lsofs, sfbofs,ngfos2, sscofs
-cd $SORCnos/FVCOM.fd
-./COMPILE_FVCOM.sh
+#cd $SORCnos/FVCOM.fd
+#./COMPILE_FVCOM.sh
 

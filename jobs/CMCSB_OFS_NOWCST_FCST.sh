@@ -32,13 +32,10 @@ module list
 # Will display the fabric details when run starts
 
 export I_MPI_DEBUG=1
-export I_MPI_DEBUG=4
-export I_MPI_OFI_LIBRARY_INTERNAL=0   # 0: use aws efa fabric 1: use intel efa fabric
-export I_MPI_OFI_PROVIDER_DUMP=1
-
-export FI_PROVIDER=efa
-export I_MPI_FABRICS=ofi
-export I_MPI_OFI_PROVIDER=efa
+export I_MPI_OFI_LIBRARY_INTERNAL=1
+export I_MPI_FABRICS=shm:ofi
+export I_MPI_OFI_PROVIDER=tcp
+export FI_PROVIDER=tcp
 
 export OFS=${OFS:-cbofs}
 export PREFIXNOS=$OFS
